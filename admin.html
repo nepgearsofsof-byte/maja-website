@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration – Maja's Dyr</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Maja's Dyr</a>
+    <p class="tagline">Administration</p>
+  </header>
+  <main class="admin container">
+    <p id="besked" role="status" aria-live="polite"></p>
+    <form id="login" hidden>
+      <h2>Log ind</h2>
+      <label>Brugernavn <input name="username" autocomplete="username" required maxlength="100"></label>
+      <label>Adgangskode <input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="admin-actions">
+        <button type="submit">Log ind</button>
+        <a class="admin-back" href="kontakt.html">Tilbage</a>
+      </div>
+    </form>
+    <div id="administration" hidden>
+      <div class="admin-top">
+        <h2>Administrer dyr</h2>
+        <button id="logout" type="button">Log ud</button>
+      </div>
+      <details>
+        <summary>Skift adgangskode</summary>
+        <form id="adgangskode-form">
+          <label>Nuværende adgangskode <input name="currentPassword" type="password" autocomplete="current-password" required></label>
+          <label>Ny adgangskode (12–72 bytes) <input name="newPassword" type="password" autocomplete="new-password" required></label>
+          <label>Gentag ny adgangskode <input name="confirmPassword" type="password" autocomplete="new-password" required></label>
+          <button type="submit">Gem adgangskode</button>
+        </form>
+      </details>
+      <label>Dyregruppe
+        <select id="type">
+          <option value="breeding">Avlsdyr</option>
+          <option value="rabbits">Kaniner</option>
+          <option value="kittens">Killinger</option>
+        </select>
+      </label>
+      <div id="liste"></div>
+      <form id="dyr-form">
+        <h3 id="form-titel">Tilføj dyr</h3>
+        <label>Navn <input name="name" required maxlength="100"></label>
+        <label>Race <select name="breed" required></select></label>
+        <label>Køn <select name="sex"><option>Hun</option><option>Han</option></select></label>
+        <label>Type <input name="details" maxlength="200"></label>
+        <label id="beskrivelse-felt" hidden>Beskrivelse <textarea name="description" rows="5" maxlength="1000"></textarea></label>
+        <label>Status
+          <select name="status"><option value="">Ingen</option><option>Til salg</option><option>Reserveret</option><option>Solgt</option></select>
+        </label>
+        <label>Pris i kroner <input name="price" inputmode="numeric" pattern="[0-9]{1,8}"></label>
+        <fieldset id="foraeldre-felt" hidden>
+          <legend>Forældre</legend>
+          <div class="parent-grid">
+            <div>
+              <label>Mor <select name="mother"></select></label>
+              <div id="mother-other" hidden>
+                <label>Morens navn <input name="motherName" maxlength="100"></label>
+                <label>Billede af mor <input name="motherFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                <button type="button" id="mother-remove">Fjern billede af mor</button>
+              </div>
+              <div id="mother-preview" class="parent-preview"></div>
+            </div>
+            <div>
+              <label>Far <select name="father"></select></label>
+              <div id="father-other" hidden>
+                <label>Farens navn <input name="fatherName" maxlength="100"></label>
+                <label>Billede af far <input name="fatherFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                <button type="button" id="father-remove">Fjern billede af far</button>
+              </div>
+              <div id="father-preview" class="parent-preview"></div>
+            </div>
+          </div>
+        </fieldset>
+        <label>Billeder (JPEG, PNG eller WebP, maks. 5 MB pr. billede) <input name="imageFile" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <p>Det første billede vises på oversigten.</p>
+        <div id="billeder" aria-label="Dyrets billeder"></div>
+        <div class="admin-actions"><button type="submit">Gem</button><button type="button" id="annuller">Ryd formular</button></div>
+      </form>
+    </div>
+  </main>
+  <footer>© <span id="aar"></span> Maja's Dyr</footer>
+  <script src="js/script.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

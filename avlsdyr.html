@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avlsdyr – Maja's Dyr</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Maja's Dyr</a><br>
+    <nav>
+      <a href="index.html">Forside</a>
+      <a href="kaniner.html">Kaniner</a>
+      <a href="killinger.html">Killinger</a>
+      <a href="avlsdyr.html" class="aktiv">Avlsdyr</a>
+      <a href="om-maja.html">Om Maja</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+    <p class="tagline">Vores avlsdyr</p>
+  </header>
+
+  <div class="faner" role="tablist" aria-label="Vælg avlsdyr">
+    <button id="fane-avl-kaniner" class="fane aktiv" role="tab" data-panel="avl-kaniner" aria-controls="avl-kaniner" aria-selected="true">Avlskaniner</button>
+    <button id="fane-avl-katte" class="fane" role="tab" data-panel="avl-katte" aria-controls="avl-katte" aria-selected="false" tabindex="-1">Avlskatte</button>
+  </div>
+
+  <section id="avl-kaniner" class="panel aktiv" role="tabpanel" aria-labelledby="fane-avl-kaniner">
+    <div class="container">
+      <h2>Avlskaniner</h2>
+      <div class="faner race-faner" role="tablist" aria-label="Vælg race for avlskaniner">
+        <button id="fane-avl-dvaergvaedder" class="fane aktiv" role="tab" data-panel="avl-dvaergvaedder" aria-controls="avl-dvaergvaedder" aria-selected="true">Dværgvædder</button>
+        <button id="fane-avl-fransk-vaedder" class="fane" role="tab" data-panel="avl-fransk-vaedder" aria-controls="avl-fransk-vaedder" aria-selected="false" tabindex="-1">Fransk vædder</button>
+      </div>
+      <div id="avl-dvaergvaedder" class="panel aktiv" role="tabpanel" aria-labelledby="fane-avl-dvaergvaedder">
+      <h3 class="kategori-titel">Dværgvædder</h3>
+      <div class="grid" data-animals="breeding" data-breed="Dværgvædder" aria-live="polite">Indlæser dyr...</div>
+      </div>
+      <div id="avl-fransk-vaedder" class="panel" role="tabpanel" aria-labelledby="fane-avl-fransk-vaedder">
+        <h3 class="kategori-titel">Fransk vædder</h3>
+        <div class="grid" data-animals="breeding" data-breed="Fransk vædder" aria-live="polite">Indlæser dyr...</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="avl-katte" class="panel" role="tabpanel" aria-labelledby="fane-avl-katte">
+    <div class="container">
+      <h2>Avlskatte</h2>
+      <div class="grid" data-animals="breeding" data-breed="Maine Coon" aria-live="polite">Indlæser dyr...</div>
+    </div>
+  </section>
+
+  <footer>© <span id="aar"></span> Maja's Dyr</footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
