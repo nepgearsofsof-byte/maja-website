@@ -124,6 +124,18 @@ try {
   const shared = await upload();
   const other = await upload();
   const replacement = await upload();
+  const breedingWithDescription = animal("Description test", "Maine Coon", []);
+  breedingWithDescription.description = "Første linje\nAnden linje";
+  breedingWithDescription.id = await create("breeding", breedingWithDescription);
+  let savedBreeding = (await request(`animals&type=breeding&id=${breedingWithDescription.id}`)).animals[0];
+  assert.equal(savedBreeding.description, breedingWithDescription.description);
+  breedingWithDescription.description = "Opdateret beskrivelse";
+  await update("breeding", breedingWithDescription);
+  savedBreeding = (await request(`animals&type=breeding&id=${breedingWithDescription.id}`)).animals[0];
+  assert.equal(savedBreeding.description, breedingWithDescription.description);
+  await update("breeding", { ...breedingWithDescription, description: "" });
+  savedBreeding = (await request(`animals&type=breeding&id=${breedingWithDescription.id}`)).animals[0];
+  assert.equal(savedBreeding.description, "");
   const rabbit = animal("Test rabbit", "Dværgvædder", [shared, other]);
   rabbit.details = "Satin";
   rabbit.description = "Første linje\nAnden linje";

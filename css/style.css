@@ -104,6 +104,19 @@ h2 { text-align: center; font-size: 2rem; margin-bottom: 20px; }
 .about-section ul { padding-left: 1.4rem; margin: 10px 0 0; }
 .about-section li { padding-left: 5px; margin: 5px 0; }
 .about-card > p:last-child { margin-top: 20px; }
+.about-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1050px; margin: 0 auto; }
+.about-photos-column { display: flex; flex-direction: column; gap: 20px; }
+.about-photos img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+@media (min-width: 1330px) {
+  .about-page > .container { position: relative; max-width: 1510px; }
+  .about-photos { display: contents; }
+  .about-photos-column {
+    position: absolute; top: 0; bottom: 0; left: 0;
+    width: calc((100% - 1050px) / 2 - 10px); max-width: 200px; justify-content: space-evenly;
+  }
+  .about-photos-column + .about-photos-column { left: auto; right: 0; }
+}
 
 .admin-login-position { text-align: right; }
 .admin-login {
@@ -147,6 +160,10 @@ footer { background: var(--sort); color: var(--groen); text-align: center; paddi
 .admin-photo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .admin-photo img { width: 80px; height: 60px; object-fit: cover; }
 .admin-photo span { flex: 1; min-width: 100px; overflow-wrap: anywhere; }
+.page-editor { margin: 20px 0; }
+.page-editor-fields textarea { width: 100%; }
+[data-page-text] { white-space: pre-line; }
+.page-content-error { padding: 12px 20px; text-align: center; background: var(--sort); color: var(--tekst); }
 
 @media (max-width: 700px) {
   .logo { font-size: 2.4rem; }

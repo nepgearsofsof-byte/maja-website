@@ -35,6 +35,7 @@ try {
     }
     create_photo_tables($db);
     create_parent_tables($db);
+    create_page_content_table($db);
     $db->prepare('INSERT INTO admins (username, password_hash) VALUES (?, ?)')->execute([$username, password_hash($password, PASSWORD_DEFAULT)]);
     $seed = $db->prepare('INSERT INTO breeding_animals (name, breed, sex, details, updated_at) VALUES (?, ?, ?, ?, ?)');
     foreach ([

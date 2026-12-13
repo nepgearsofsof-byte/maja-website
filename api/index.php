@@ -91,6 +91,61 @@ try {
         respond(200, ['csrf' => $_SESSION['csrf']]);
     }
 
+    if ($action === 'page-content') {
+        $page = $_GET['page'] ?? '';
+        if (!is_string($page) || !in_array($page, ['about', 'contact'], true)) {
+            respond(400, ['error' => 'Ugyldig side.']);
+        }
+        if ($method === 'GET') {
+            $query = $db->prepare('SELECT content FROM page_content WHERE page = ?');
+            $query->execute([$page]);
+            $content = $query->fetchColumn();
+            if ($content === false) respond(200, ['text' => (object)[], 'links' => (object)[]]);
+            $decoded = json_decode($content, true);
+            if (!is_array($decoded) || !isset($decoded['text'], $decoded['links'])) {
+                throw new RuntimeException('Invalid saved page content.');
+            }
+            respond(200, ['text' => (object)$decoded['text'], 'links' => (object)$decoded['links']]);
+        }
+        if ($method !== 'PUT') respond(405, ['error' => 'Metoden understøttes ikke.']);
+        require_admin();
+        require_csrf();
+        $input = json_input();
+        $text = $input['text'] ?? null;
+        $links = $input['links'] ?? null;
+        if (!is_array($text) || !is_array($links) || count($text) > 100 || count($links) > 4) {
+            respond(400, ['error' => 'Ugyldig sidetekst.']);
+        }
+        foreach ($text as $key => $value) {
+            $validKey = $page === 'about'
+                ? is_string($key) && (bool)preg_match('/^about-(?:tagline|[0-9]{2})$/D', $key)
+                : is_string($key) && in_array($key, [
+                    'contact-tagline', 'contact-intro', 'contact-phone-label', 'contact-phone',
+                    'contact-email-label', 'contact-email', 'contact-facebook-rabbits-label',
+                    'contact-facebook-rabbits', 'contact-facebook-cats-label', 'contact-facebook-cats'
+                ], true);
+            if (!$validKey || !is_string($value) || strlen($value) > 4000 || trim($value) === '') {
+                respond(400, ['error' => 'Kontrollér sidens tekstfelter.']);
+            }
+        }
+        foreach ($links as $key => $value) {
+            if ($page !== 'contact' || !is_string($value) || strlen($value) > 2000) {
+                respond(400, ['error' => 'Ugyldigt kontaktlink.']);
+            }
+            $valid = match ($key) {
+                'phone' => (bool)preg_match('/^tel:\+?[0-9 ()-]{1,40}$/D', $value),
+                'email' => str_starts_with($value, 'mailto:') && (bool)filter_var(substr($value, 7), FILTER_VALIDATE_EMAIL),
+                'facebook-rabbits', 'facebook-cats' => (bool)filter_var($value, FILTER_VALIDATE_URL) && parse_url($value, PHP_URL_SCHEME) === 'https',
+                default => false
+            };
+            if (!$valid) respond(400, ['error' => 'Kontrollér kontaktlinkene. Brug tel:, mailto: eller https://.']);
+        }
+        $content = json_encode(['text' => (object)$text, 'links' => (object)$links], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        $db->prepare('INSERT INTO page_content (page, content) VALUES (?, ?) ON CONFLICT(page) DO UPDATE SET content = excluded.content')
+            ->execute([$page, $content]);
+        respond(200, ['ok' => true]);
+    }
+
     if ($action === 'upload' && $method === 'POST') {
         require_admin();
         require_csrf();

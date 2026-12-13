@@ -84,8 +84,7 @@ function racer() {
   const muligheder = type.value === "kittens" ? ["Maine Coon"] :
     type.value === "rabbits" ? ["Dværgvædder", "Fransk vædder"] :
       ["Dværgvædder", "Fransk vædder", "Maine Coon"];
-  form.elements.breed.replaceChildren(...muligheder.map(race => new Option(race, race)));
-  document.getElementById("beskrivelse-felt").hidden = type.value === "breeding";
+  form.elements.breed.replaceChildren(...muligheder.map(race => new Option(visRace(race), race)));
   document.getElementById("foraeldre-felt").hidden = type.value === "breeding";
 }
 
@@ -210,6 +209,7 @@ document.getElementById("logout").addEventListener("click", async () => {
     admin.hidden = true;
     loginForm.hidden = false;
     adgangskodeForm.reset();
+    resetPageEditors();
     ryd();
     const session = await api("session");
     csrf = session.csrf;
@@ -250,6 +250,7 @@ form.addEventListener("submit", async event => {
   event.preventDefault();
   const valgtType = type.value;
   const controls = admin.querySelectorAll("button, input, select, textarea");
+  const disabledStates = Array.from(controls, control => control.disabled);
   controls.forEach(control => { control.disabled = true; });
   try {
     for (let index = 0; index < billeder.length; index++) {
@@ -291,7 +292,7 @@ form.addEventListener("submit", async event => {
     besked.textContent = result.warning || "Dyret er gemt.";
   } catch (error) { visFejl(error); }
   finally {
-    controls.forEach(control => { control.disabled = false; });
+    controls.forEach((control, index) => { control.disabled = disabledStates[index]; });
     visBilleder();
   }
 });

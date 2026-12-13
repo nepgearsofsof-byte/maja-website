@@ -65,6 +65,13 @@ function create_parent_tables(PDO $db): void {
     }
 }
 
+function create_page_content_table(PDO $db): void {
+    $db->exec("CREATE TABLE IF NOT EXISTS page_content (
+        page TEXT PRIMARY KEY,
+        content TEXT NOT NULL
+    )");
+}
+
 function parent_photo_paths(PDO $db, string $table, int $id): array {
     if ($table === 'breeding_animals') return [];
     $query = $db->prepare("SELECT image FROM {$table}_parents WHERE animal_id = ? AND image <> ''");

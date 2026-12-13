@@ -7,9 +7,9 @@ group, ordered pictures for each group, and administrators. Select an animal
 on an overview to see its details and all its pictures. There is no public
 account registration.
 
-The Type field holds short details such as Satin. Rabbits and kittens can also
-have a separate description, shown between their first picture and any others.
-Their parents can be selected from breeding animals or entered as “Anden” with
+The Type field holds short details such as Satin. All animals can also have a
+separate description, shown between their first picture and any others. Rabbit
+and kitten parents can be selected from breeding animals or entered as “Anden” with
 an optional name and uploaded picture. Parent details remain available if a
 breeding animal is deleted.
 
@@ -17,6 +17,11 @@ After logging in, an administrator can change their own password under
 “Skift adgangskode” using their current password. New passwords must be
 12–72 bytes. Accounts and passwords are stored separately in each installation's
 private database; local test accounts do not create accounts on the live site.
+
+Administrators can edit the text on “Om Maja” and “Kontakt” in the admin page.
+The existing layout stays in place. When changing a contact, update both its
+visible text and its link address (using `tel:`, `mailto:` or `https://`).
+The original page text is used until changes are saved.
 
 ## Hosting requirements
 
@@ -71,6 +76,8 @@ before using this version. This adds the description fields without changing
 existing Type values, and can safely be run again.
 Also run `php api/migrate-parents.php` after backing up an existing database to
 add the parent tables. This migration can also be run again safely.
+Run `php api/migrate-page-content.php` after backing up an existing database
+to enable page editing. It is safe to run again.
 
 The API accepts public reads only; changes and image uploads require a logged-in
 administrator and a session-specific CSRF token. Login requires HTTPS except

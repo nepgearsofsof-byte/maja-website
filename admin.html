@@ -36,6 +36,21 @@
           <button type="submit">Gem adgangskode</button>
         </form>
       </details>
+      <details class="page-editor" data-editor-page="about" data-page-file="om-maja.html">
+        <summary>Rediger Om Maja</summary>
+        <form>
+          <div class="page-editor-fields"></div>
+          <button type="submit" disabled>Gem Om Maja</button>
+        </form>
+      </details>
+      <details class="page-editor" data-editor-page="contact" data-page-file="kontakt.html">
+        <summary>Rediger Kontakt</summary>
+        <form>
+          <p>Ændr både teksten og linket, når et telefonnummer, en e-mailadresse eller en Facebook-side ændres.</p>
+          <div class="page-editor-fields"></div>
+          <button type="submit" disabled>Gem Kontakt</button>
+        </form>
+      </details>
       <label>Dyregruppe
         <select id="type">
           <option value="breeding">Avlsdyr</option>
@@ -50,7 +65,7 @@
         <label>Race <select name="breed" required></select></label>
         <label>Køn <select name="sex"><option>Hun</option><option>Han</option></select></label>
         <label>Type <input name="details" maxlength="200"></label>
-        <label id="beskrivelse-felt" hidden>Beskrivelse <textarea name="description" rows="5" maxlength="1000"></textarea></label>
+        <label id="beskrivelse-felt">Beskrivelse <textarea name="description" rows="5" maxlength="1000"></textarea></label>
         <label>Status
           <select name="status"><option value="">Ingen</option><option>Til salg</option><option>Reserveret</option><option>Solgt</option></select>
         </label>
@@ -88,5 +103,6 @@
   <footer>© <span id="aar"></span> Maja's Dyr</footer>
   <script src="js/script.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/page-editor.js"></script>
 </body>
 </html>

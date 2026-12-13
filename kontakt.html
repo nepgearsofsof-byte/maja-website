@@ -6,7 +6,7 @@
   <title>Kontakt – Maja's Dyr</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-content-page="contact">
   <header>
     <a href="index.html" class="logo">Maja's Dyr</a><br>
     <nav>
@@ -17,17 +17,17 @@
       <a href="om-maja.html">Om Maja</a>
       <a href="kontakt.html" class="aktiv">Kontakt</a>
     </nav>
-    <p class="tagline">Kontakt Maja</p>
+    <p class="tagline" data-page-text="contact-tagline">Kontakt Maja</p>
   </header>
 
   <section>
     <div class="container">
       <div class="info-boks">
-        <p>Er du interesseret i et af vores dyr? Skriv til mig:</p>
-        <p><strong>Telefon:</strong> <a href="tel:+4531489337">+45 31 48 93 37</a></p>
-        <p><strong>Email:</strong> <a href="mailto:Majasdyreparadis@gmail.com">Majasdyreparadis@gmail.com</a></p>
-        <p><strong>Facebook (Kaniner):</strong> <a href="https://www.facebook.com/share/1EPzcHvhaN/?mibextid=wwXIfr" aria-label="Facebook (Kaniner): link her">link her</a></p>
-        <p><strong>Facebook (Killinger):</strong> <a href="https://www.facebook.com/share/g/1EiyQfDdZ6/?mibextid=wwXIfr" aria-label="Facebook (Killinger): link her">link her</a></p>
+        <p data-page-text="contact-intro">Er du interesseret i et af mine dyr? Skriv til mig:</p>
+        <p><strong data-page-text="contact-phone-label">Telefon:</strong> <a href="tel:+4531489337" data-page-text="contact-phone" data-page-link="phone">+45 31 48 93 37</a></p>
+        <p><strong data-page-text="contact-email-label">Email:</strong> <a href="mailto:Majasdyreparadis@gmail.com" data-page-text="contact-email" data-page-link="email">Majasdyreparadis@gmail.com</a></p>
+        <p><strong data-page-text="contact-facebook-rabbits-label">Facebook:</strong> <a href="https://www.facebook.com/share/1EPzcHvhaN/?mibextid=wwXIfr" data-page-text="contact-facebook-rabbits" data-page-link="facebook-rabbits">Maja's Kaniner</a></p>
+        <p><strong data-page-text="contact-facebook-cats-label">Facebook:</strong> <a href="https://www.facebook.com/share/1AFB12V1vR/?mibextid=wwXIfr" data-page-text="contact-facebook-cats" data-page-link="facebook-cats">MoonPaws</a></p>
       </div>
     </div>
   </section>
@@ -37,5 +37,6 @@
     <div class="admin-login-position"><a class="admin-login" href="admin.html">Administrator-login</a></div>
   </footer>
   <script src="js/script.js"></script>
+  <script src="js/page-content.js"></script>
 </body>
 </html>

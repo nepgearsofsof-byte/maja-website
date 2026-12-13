@@ -1,5 +1,9 @@
 document.getElementById("aar").textContent = new Date().getFullYear();
 
+function visRace(race) {
+  return race === "Fransk vædder" ? "Fransk Vædder" : race;
+}
+
 const faner = document.querySelectorAll('[role="tab"]');
 
 function visFane(fane) {
@@ -93,7 +97,7 @@ dyreGrupper.forEach(async gruppe => {
       const titel = document.createElement("h3");
       titel.textContent = [d.name, d.sex, d.status].filter(Boolean).join(" - ");
       const detaljer = document.createElement("p");
-      detaljer.textContent = [d.breed, d.details ? "Type: " + d.details : "", d.price ? Number(d.price).toLocaleString("da-DK") + " kr." : ""].filter(Boolean).join(" · ");
+      detaljer.textContent = [visRace(d.breed), d.details ? "Type: " + d.details : "", d.price ? Number(d.price).toLocaleString("da-DK") + " kr." : ""].filter(Boolean).join(" · ");
       kort.append(foto, titel, detaljer);
       const linktekst = document.createElement("p");
       linktekst.className = "kort-link";
