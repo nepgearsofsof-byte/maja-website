@@ -246,6 +246,29 @@ type.addEventListener("change", async () => {
 });
 document.getElementById("annuller").addEventListener("click", ryd);
 
+async function forberedUpload(file) {
+  if (file.size > 5 * 1024 * 1024) throw new Error("Vælg et billede på højst 5 MB.");
+  if (file.size <= 4 * 1024 * 1024) return file;
+  const image = await createImageBitmap(file);
+  try {
+    if (image.width * image.height > 20000000) throw new Error("Billedet er for stort.");
+    const canvas = document.createElement("canvas");
+    let scale = 1;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", 0.85));
+      if (!blob || blob.type !== "image/webp") throw new Error("Billedet kunne ikke klargøres til upload.");
+      if (blob.size <= 4 * 1024 * 1024) return new File([blob], "upload.webp", { type: blob.type });
+      scale *= 0.8;
+    }
+    throw new Error("Billedet kunne ikke klargøres til upload.");
+  } finally {
+    image.close();
+  }
+}
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
   const valgtType = type.value;
@@ -256,7 +279,7 @@ form.addEventListener("submit", async event => {
     for (let index = 0; index < billeder.length; index++) {
       if (typeof billeder[index] !== "string") {
         const upload = new FormData();
-        upload.append("image", billeder[index]);
+        upload.append("image", await forberedUpload(billeder[index]));
         billeder[index] = (await api("upload", { method: "POST", body: upload })).path;
       }
     }
@@ -270,7 +293,7 @@ form.addEventListener("submit", async event => {
           const fileInput = form.elements[rolle + "File"];
           if (fileInput.files.length) {
             const upload = new FormData();
-            upload.append("image", fileInput.files[0]);
+            upload.append("image", await forberedUpload(fileInput.files[0]));
             forælderBilleder[rolle] = (await api("upload", { method: "POST", body: upload })).path;
             fileInput.value = "";
           }

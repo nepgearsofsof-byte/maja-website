@@ -1,0 +1,4 @@
+api/*.php
+tests/
+start-local.cmd
+images/uploads/

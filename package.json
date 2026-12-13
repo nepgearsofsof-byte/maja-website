@@ -1,0 +1,22 @@
+{
+  "name": "maja-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test:vercel": "node --test tests/vercel.test.mjs",
+    "migrate:vercel": "node scripts/migrate-vercel.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0",
+    "bcryptjs": "^3.0.0",
+    "pg": "^8.16.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.15"
+  }
+}

@@ -54,7 +54,7 @@ pageEditors.forEach(editor => {
         fields.append(label);
         if (element.dataset.pageLink) {
           const linkLabel = document.createElement("label");
-          linkLabel.textContent = "Linkadresse (tel:, mailto: eller https://)";
+          linkLabel.textContent = "Linkadresse (mailto: eller https://)";
           const link = document.createElement("input");
           link.type = "text";
           link.name = element.dataset.pageLink;

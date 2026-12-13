@@ -1,6 +1,6 @@
 # Maja's Dyr
 
-The animal pages load their data from a PHP API. Administrators can log in at
+The animal pages load their data from an API. Administrators can log in at
 `admin.html` to add, edit and delete breeding animals, rabbits and kittens,
 and upload their pictures. The database has separate tables for each animal
 group, ordered pictures for each group, and administrators. Select an animal
@@ -19,11 +19,75 @@ After logging in, an administrator can change their own password under
 private database; local test accounts do not create accounts on the live site.
 
 Administrators can edit the text on “Om Maja” and “Kontakt” in the admin page.
-The existing layout stays in place. When changing a contact, update both its
-visible text and its link address (using `tel:`, `mailto:` or `https://`).
+The existing layout stays in place. The phone number is displayed as plain
+text. When changing an email or Facebook contact, update both its visible
+text and its link address (using `mailto:` or `https://`).
 The original page text is used until changes are saved.
 
-## Hosting requirements
+## Deploying to Vercel
+
+Vercel uses the Node.js API in `api/site.js`, a hosted PostgreSQL database,
+and a **public** Vercel Blob store for pictures. The existing PHP API and
+local SQLite installation remain separate and continue to work as described
+below. Changes made to one installation do not automatically appear in the
+other. Node.js 22.13 or later is required locally for the migration; use a
+current Node.js release.
+
+To migrate an existing installation:
+
+1. Stop editing the old site during migration. Back up its SQLite database
+   using SQLite's backup facility and separately back up its entire `images`
+   directory, including `images/uploads`. Keep both backups private. The
+   database must have the photo, description, parent and page-content
+   migrations below applied; run them on the old installation before taking
+   the final backup. Never run the first-time setup on an existing database.
+2. Create a **new, empty** hosted PostgreSQL database and a public Blob store.
+   Connect both to the Vercel project's Production environment. Add the Blob
+   read-write token to the connection. The project needs `DATABASE_URL` and
+   `BLOB_READ_WRITE_TOKEN`; use a pooled PostgreSQL connection string with
+   TLS. Do not commit credentials or paste them into chat.
+3. On a trusted computer, install dependencies with `npm ci`. In PowerShell,
+   set the two environment variables for this terminal, replacing neither with
+   actual secrets in the commands or repository:
+
+   ```powershell
+   $env:DATABASE_URL = Read-Host "Production PostgreSQL connection string"
+   $env:BLOB_READ_WRITE_TOKEN = Read-Host "Production Blob read-write token"
+   npm run migrate:vercel -- "C:\private\backup.sqlite" "C:\private\old-site"
+   ```
+
+   Replace the two paths with the actual private backup and old-site
+   directory. The old-site directory must contain the backed-up `images`
+   directory. The migration copies accounts and password hashes, animals,
+   ordered photos, parent snapshots and edited page content. Referenced
+   photos are copied to Blob; original photos remain protected from
+   automatic deletion. It creates the schema and refuses to overwrite an
+   existing installation. It does not change the SQLite backup or old files.
+   If a migration reports an uncertain commit, inspect the target database
+   before retrying; retain the uploaded photos. Remove the environment
+   variables from the terminal afterward.
+4. Deploy this repository with Vercel's **Other** framework preset. The
+   supplied build command and output directory publish only site assets, not
+   the legacy PHP scripts or private backups. Redeploy after adding environment
+   variables. Verify the animal pages, edited pages, admin login, password
+   change, photo upload and deletion before directing visitors to the new site.
+   Keep the old site and backups until the results have been verified.
+
+Use separate PostgreSQL databases **and** Blob stores for Production and
+Preview/Development: sharing either can let a preview modify or delete
+production data. Import a separate copy for a preview when needed, and
+protect previews containing private data. Database and Blob services may
+incur charges; check their current limits and the eligibility of your Vercel
+plan.
+
+Uploads over 4 MiB are resized or compressed in the browser as needed to fit
+Vercel's request limit; the original selection can be up to 5 MiB. The server
+validates and re-encodes pictures as PNG before storing them. Unreferenced
+uploads from interrupted edits are not removed automatically. A warning is
+shown if automatic deletion fails; investigate the Blob store and database
+before removing anything manually. Back up both PostgreSQL and Blob storage.
+
+## PHP hosting requirements
 
 - PHP 8.1 or later with PDO SQLite, SQLite3 and GD (JPEG, PNG and WebP support).
 - HTTPS, a writable PHP session directory, and a writable `images/uploads`
@@ -35,7 +99,7 @@ The original page text is used until changes are saved.
   cannot provide these requirements, choose a host that can; static hosting
   alone cannot run the API.
 
-## First-time setup
+## PHP first-time setup
 
 1. Upload the site and create a private directory for the database. The parent
    of the project root must also be private. For example, with the site in
